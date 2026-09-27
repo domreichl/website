@@ -8,7 +8,7 @@ This is a personal portfolio website with a Single Page Application (SPA) archit
 
 ### Core Architecture Components
 
-- **Frontend**: Static HTML/CSS/JS with AJAX-based navigation via `script.js:20-47`
+- **Frontend**: Static HTML/CSS/JS with AJAX-based navigation via `script.js`
 - **Backend Services**: Python Flask applications for interactive features
 - **Content Structure**: Modular page system with expandable content blocks
 
@@ -18,6 +18,7 @@ This is a personal portfolio website with a Single Page Application (SPA) archit
 - `script.js` - Core SPA functionality including navigation, AJAX loading, and history management
 - `styles.css` - Complete styling including responsive design and dark theme
 - `home.html` - Landing page with three expandable content sections
+- `redirect.js` - Included in every fragment; sends direct visits to `/?page=<path>`
 - `about.html` - Contact and profile information
 - `pages/` - Content pages organized by domain (ml/, cogsci/, philo/)
 - `apps/` - Backend Python applications for interactive features
@@ -25,9 +26,10 @@ This is a personal portfolio website with a Single Page Application (SPA) archit
 ### Navigation System
 
 The site uses a custom SPA system in `script.js` that:
-- Loads content via AJAX without full page refreshes (`script.js:7-17`)
-- Manages browser history and back/forward navigation (`script.js:40-47`) 
-- Handles initial page routing based on URL (`script.js:26-38`)
+- Loads content via AJAX without full page refreshes (`loadPage`) and sets the tab title per page
+- Intercepts clicks on internal links (`href="/....html"`, no `target`) via one delegated handler, so links keep real hrefs; no inline `onclick` needed
+- Manages browser history and back/forward navigation (`onpopstate`)
+- Handles initial page routing based on URL, including `/?page=...` from `redirect.js` when a fragment is opened directly
 
 ### Interactive Applications
 
@@ -62,7 +64,7 @@ Since this is a static website with Python backend services, there are no standa
 ## Content Management
 
 Content is organized into three main categories accessible via expandable blocks on the home page:
-- **Machine Learning**: Text generation, stock prediction, computer vision
+- **Machine Learning**: AI hub (external link to https://ai.dominicreichl.com/, also in the header), text generation, stock prediction
 - **Cognitive Science**: Bayesian brain theory, placebo effects, emotions research  
 - **Philosophy**: Glossaries, concepts, principles
 

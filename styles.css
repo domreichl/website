@@ -140,17 +140,34 @@ th {
 .block-title {
     cursor: pointer;
     padding: 2% 0;
+    width: 100%;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+}
+
+.block-title:focus-visible,
+a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+.block-title:focus-visible img {
+    filter: brightness(40%);
 }
 
 .block-content {
     max-height: 0;
     color: white;
     overflow: hidden;
-    transition: max-height 0.3s ease;
+    visibility: hidden;
+    transition: max-height 0.3s ease, visibility 0.3s;
 }
 
 .block-content.expanded {
-    max-height: 50%;
+    max-height: 500px;
+    visibility: visible;
 }
 
 .block-content a {

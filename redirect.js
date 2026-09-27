@@ -1,18 +1,8 @@
 // SPA Redirect Handler
-// Redirects direct page access to the main SPA
+// When a page fragment is opened directly (reload, bookmark, shared link),
+// send the visitor to the SPA shell, which loads the requested page.
 (function() {
-    // Check if this page is being accessed directly (not loaded via SPA)
     if (!document.getElementById('content')) {
-        // Redirect to home page and then navigate to the correct page
-        const currentPath = window.location.pathname;
-        window.location.href = '/';
-        
-        // After redirect, navigate to the intended page
-        setTimeout(() => {
-            history.replaceState({ page: currentPath }, '', currentPath);
-            if (typeof navigate === 'function') {
-                navigate(currentPath);
-            }
-        }, 100);
+        window.location.replace('/?page=' + encodeURIComponent(window.location.pathname));
     }
 })();

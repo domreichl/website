@@ -1,16 +1,50 @@
-function toggleContent(blockNumber) {
-    var content = document.getElementById('content-' + blockNumber);
-    content.classList.toggle('expanded');
+const SITE_TITLE = 'Dominic Reichl';
+const PAGE_TITLES = {
+    '/home.html': SITE_TITLE,
+    '/about.html': 'About | ' + SITE_TITLE,
+};
+
+// Only same-origin .html fragments may be loaded into the page
+function isLocalPage(path) {
+    return /^\/[\w\-\/]*\.html$/.test(path) && !path.startsWith('//');
 }
 
-// Load content via AJAX
+function toggleContent(blockNumber) {
+    const content = document.getElementById('content-' + blockNumber);
+    const expanded = content.classList.toggle('expanded');
+    const button = document.querySelector('[aria-controls="content-' + blockNumber + '"]');
+    if (button) {
+        button.setAttribute('aria-expanded', expanded);
+    }
+}
+
+function updateTitle(pageUrl) {
+    if (PAGE_TITLES[pageUrl]) {
+        document.title = PAGE_TITLES[pageUrl];
+        return;
+    }
+    const heading = document.querySelector('#content h1, #content h2');
+    document.title = heading
+        ? heading.innerText.replace(/\s+/g, ' ').trim() + ' | ' + SITE_TITLE
+        : SITE_TITLE;
+}
+
+// Load content via AJAX, falling back to the home page if the page is missing
 function loadPage(pageUrl) {
     const xhr = new XMLHttpRequest();
     xhr.open('GET', pageUrl, true);
     xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
+        if (xhr.readyState !== 4) {
+            return;
+        }
+        if (xhr.status === 200) {
             document.getElementById('content').innerHTML = xhr.responseText;
+            updateTitle(pageUrl);
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (pageUrl !== '/home.html') {
+            console.warn(`Page ${pageUrl} not found, loading home page`);
+            history.replaceState({ page: '/home.html' }, '', '/home.html');
+            loadPage('/home.html');
         }
     };
     xhr.send();
@@ -18,61 +52,54 @@ function loadPage(pageUrl) {
 
 // Handle navigation and history state
 function navigate(pageUrl) {
-    loadPageWithFallback(pageUrl);
-    history.pushState({ page: pageUrl }, '', pageUrl);  // Push the state to history
+    loadPage(pageUrl);
+    history.pushState({ page: pageUrl }, '', pageUrl);
 }
 
+// Intercept clicks on internal links so they load without a full page refresh.
+// Links keep real hrefs, so new tabs, bookmarks, and crawlers still work.
+document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+    }
+    const link = event.target.closest('a[href]');
+    if (!link || link.target) {
+        return;
+    }
+    const path = link.getAttribute('href');
+    if (isLocalPage(path)) {
+        event.preventDefault();
+        navigate(path);
+    }
+});
+
 // Automatically load appropriate page on initial load
-window.onload = function() {
+window.onload = function () {
     const currentPath = location.pathname;
+    const requestedPage = new URLSearchParams(location.search).get('page');
     let pageUrl;
-    
-    // Handle different URL patterns
-    if (currentPath === '/' || currentPath.endsWith('/index.html') || currentPath === '') {
+
+    if (requestedPage && isLocalPage(requestedPage)) {
+        // Redirected here by redirect.js after direct access to a page
+        pageUrl = requestedPage;
+    } else if (currentPath === '/' || currentPath.endsWith('/index.html') || currentPath === '') {
         pageUrl = '/home.html';
     } else if (currentPath.endsWith('.html')) {
-        // Direct access to a page (e.g., /about.html, /pages/ml/stock_price_prediction.html)
         pageUrl = currentPath;
     } else {
-        // Handle URLs without .html extension
         pageUrl = currentPath.endsWith('/') ? currentPath + 'index.html' : currentPath + '.html';
     }
-    
-    // Load the appropriate page content
-    loadPageWithFallback(pageUrl);
-    
+
+    loadPage(pageUrl);
+
     // Replace state for initial load so popstate works correctly
     history.replaceState({ page: pageUrl }, '', pageUrl);
 };
 
-// Enhanced page loading with fallback for missing pages
-function loadPageWithFallback(pageUrl) {
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', pageUrl, true);
-    xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4) {
-            if (xhr.status === 200) {
-                document.getElementById('content').innerHTML = xhr.responseText;
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                // Page not found, load home page as fallback
-                console.warn(`Page ${pageUrl} not found, loading home page`);
-                loadPage('/home.html');
-                // Update URL to reflect the actual loaded page
-                history.replaceState({ page: '/home.html' }, '', '/home.html');
-            }
-        }
-    };
-    xhr.send();
-}
-
 // Handle back/forward navigation (popstate event)
-window.onpopstate = function(event) {
-    if (event.state && event.state.page) {
-        loadPageWithFallback(event.state.page);  // Load the correct page content via AJAX
-    } else {
-        loadPageWithFallback('/home.html');  // Default to home page if no state is present
-    }
+window.onpopstate = function (event) {
+    loadPage(event.state && event.state.page ? event.state.page : '/home.html');
 };
 
 async function runPython() {
