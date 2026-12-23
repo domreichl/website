@@ -1,44 +1,63 @@
 <script src="/redirect.js"></script>
-<div class="container">
-    <div class="block">
-        <button type="button" class="block-title" onclick="toggleContent(1)" aria-expanded="false" aria-controls="content-1">
-            <img src="/images/machine_learning.jpg" alt="Machine Learning">
-        </button>
-        <div class="block-content" id="content-1">
-            <h2>Machine Learning</h2>
-                <ul>
-                    <li><a href="https://ai.dominicreichl.com/" target="_blank" rel="noopener">Artificial Intelligence</a></li>
-                    <li><a href="/pages/ml/text_generator.html">Philosophical Text Generator</a></li>
-                    <li><a href="/pages/ml/stock_price_prediction.html">Stock Price Prediction</a></li>
-                </ul>
-            </div>
+<section class="hero-wrap">
+    <div class="shell hero">
+        <p class="eyebrow">Artificial intelligence · Cognitive science · Philosophy</p>
+        <h1>Understanding minds, human and artificial.</h1>
+        <p class="lede">I'm Dominic Reichl, an AI Product Owner based in Austria. Here I share my apps, essays, and guiding principles.</p>
     </div>
-
-    <div class="block">
-        <button type="button" class="block-title" onclick="toggleContent(2)" aria-expanded="false" aria-controls="content-2">
-            <img src="/images/cognitive_science.jpg" alt="Cognitive Science">
-        </button>
-        <div class="block-content" id="content-2">
-        <h2>Cognitive Science</h2>
-            <ul>
+</section>
+<section class="shell section">
+    <div class="grid grid-3">
+        <article class="card">
+            <img class="card-art" src="/images/machine_learning.jpg" alt="" width="640" height="426">
+            <h2>Artificial Intelligence</h2>
+            <ul class="link-list">
+                <li><a class="is-featured" href="https://ai.dominicreichl.com/" target="_blank" rel="noopener">AI Hub: Models, Trends, Podcast <span aria-hidden="true">↗</span></a></li>
+                <li><a href="/pages/ml/text_generator.html">Philosophical Text Generator</a></li>
+                <li><a href="/pages/ml/stock_price_prediction.html">Stock Price Prediction</a></li>
+            </ul>
+        </article>
+        <article class="card">
+            <img class="card-art" src="/images/cognitive_science.jpg" alt="" width="640" height="426">
+            <h2>Cognitive Science</h2>
+            <ul class="link-list">
                 <li><a href="/pages/cogsci/the_bayesian_brain.html">The Bayesian Brain</a></li>
                 <li><a href="/pages/cogsci/placebo_effects_explained.html">Placebo Effects Explained</a></li>
                 <li><a href="/pages/cogsci/emotions_as_predictions.html">Emotions as Predictions</a></li>
             </ul>
-        </div>
-    </div>
-
-    <div class="block">
-        <button type="button" class="block-title" onclick="toggleContent(3)" aria-expanded="false" aria-controls="content-3">
-            <img src="/images/philosophy.jpg" alt="Philosophy">
-        </button>
-        <div class="block-content" id="content-3">
+        </article>
+        <article class="card">
+            <img class="card-art" src="/images/philosophy.jpg" alt="" width="640" height="426">
             <h2>Philosophy</h2>
-            <ul>
+            <ul class="link-list">
                 <li><a href="/pages/philo/glossary.html">Glossary</a></li>
                 <li><a href="/pages/philo/concepts.html">Concepts</a></li>
                 <li><a href="/pages/philo/principles.html">Principles</a></li>
             </ul>
-        </div>
+        </article>
     </div>
-</div>
+</section>
+
+<section class="shell section compare">
+    <div class="grid grid-2">
+        <article class="card">
+            <h2>Artificial intelligence is…</h2>
+            <ul>
+                <li>…just next-token prediction.</li>
+                <li>…just multiplying matrices.</li>
+                <li>…just zeroes and ones.</li>
+                <li>…just electrons moving through silicon.</li>
+            </ul>
+        </article>
+        <article class="card">
+            <h2>Human intelligence is…</h2>
+            <ul>
+                <li>…just predictive coding.</li>
+                <li>…just summing synapses.</li>
+                <li>…just spikes and silence.</li>
+                <li>…just ions moving through meat.</li>
+            </ul>
+        </article>
+    </div>
+    <p class="compare-point">Every complex system looks trivial if you zoom in far enough to miss the point.</p>
+</section>

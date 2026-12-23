@@ -4,22 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture Overview
 
-This is a personal portfolio website with a Single Page Application (SPA) architecture using vanilla JavaScript. The site showcases work across three main domains: Machine Learning, Cognitive Science, and Philosophy.
+This is a personal portfolio website with a Single Page Application (SPA) architecture using vanilla JavaScript. The site showcases work across three main domains: Artificial Intelligence, Cognitive Science, and Philosophy.
 
 ### Core Architecture Components
 
 - **Frontend**: Static HTML/CSS/JS with AJAX-based navigation via `script.js`
 - **Backend Services**: Python Flask applications for interactive features
-- **Content Structure**: Modular page system with expandable content blocks
+- **Content Structure**: Modular page system with content cards
 
 ### Key Files and Structure
 
 - `index.html` - Main entry point with navigation header and content container
 - `script.js` - Core SPA functionality including navigation, AJAX loading, and history management
-- `styles.css` - Complete styling including responsive design and dark theme
-- `home.html` - Landing page with three expandable content sections
+- `styles.css` - Complete styling; dark theme with yellow accents, sharing design tokens with ai.dominicreichl.com
+- `fonts/` - Self-hosted Geist, Geist Mono and Cabin (do not load fonts from Google)
+- `images/` - Git-ignored; must be uploaded to the server separately
+- `home.html` - Landing page with hero, three topic cards and a closing AI/human intelligence comparison
 - `redirect.js` - Included in every fragment; sends direct visits to `/?page=<path>`
-- `about.html` - Contact and profile information
+- `about.html` - Profile: portrait, career timeline, education, projects
 - `pages/` - Content pages organized by domain (ml/, cogsci/, philo/)
 - `apps/` - Backend Python applications for interactive features
 
@@ -63,15 +65,16 @@ Since this is a static website with Python backend services, there are no standa
 
 ## Content Management
 
-Content is organized into three main categories accessible via expandable blocks on the home page:
-- **Machine Learning**: AI hub (external link to https://ai.dominicreichl.com/, also in the header), text generation, stock prediction
+Content is organized into three main categories shown as cards on the home page:
+- **Artificial Intelligence** (`pages/ml/`): AI hub (external link to https://ai.dominicreichl.com/, also in the footer), text generation, stock prediction
 - **Cognitive Science**: Bayesian brain theory, placebo effects, emotions research  
 - **Philosophy**: Glossaries, concepts, principles
 
 Pages use consistent styling classes:
-- `.blog-content` - Standard article layout with white background
+- `.blog-content` - Standard article layout (dark, ~70 characters wide)
 - `.app-content` - Centered layout for interactive applications
-- `.page-content` - Multi-column layout for information pages
+- `.page-content` - Simple centered notices
+- `.hero-wrap`/`.hero`, `.section`, `.grid`, `.card`, `.timeline` - Building blocks for home and about
 
 ## Responsive Design
 

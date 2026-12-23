@@ -9,13 +9,15 @@ function isLocalPage(path) {
     return /^\/[\w\-\/]*\.html$/.test(path) && !path.startsWith('//');
 }
 
-function toggleContent(blockNumber) {
-    const content = document.getElementById('content-' + blockNumber);
-    const expanded = content.classList.toggle('expanded');
-    const button = document.querySelector('[aria-controls="content-' + blockNumber + '"]');
-    if (button) {
-        button.setAttribute('aria-expanded', expanded);
-    }
+// Mark the header link of the page being shown
+function updateActiveNav(pageUrl) {
+    document.querySelectorAll('.nav-links a').forEach(function (link) {
+        if (link.getAttribute('href') === pageUrl) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
 }
 
 function updateTitle(pageUrl) {
@@ -40,6 +42,7 @@ function loadPage(pageUrl) {
         if (xhr.status === 200) {
             document.getElementById('content').innerHTML = xhr.responseText;
             updateTitle(pageUrl);
+            updateActiveNav(pageUrl);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (pageUrl !== '/home.html') {
             console.warn(`Page ${pageUrl} not found, loading home page`);
